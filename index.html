@@ -112,7 +112,7 @@ footer{background:var(--blood2);color:#d9c6ad;font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 
 @media(max-width:860px){.novel .wrap,.news .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.hero h1{white-space:normal}.about .wrap{grid-template-columns:minmax(0,1fr)}.portrait{max-width:220px}nav .mark{flex-basis:100%}nav ul a{padding:8px 8px}.hero{min-height:640px}.hero svg{top:auto;bottom:0;height:330px}}
+@media(max-width:600px){.hero h1{white-space:normal}.about .wrap{grid-template-columns:minmax(0,1fr)}.portrait{max-width:220px}nav .mark{flex-basis:100%}nav ul a{padding:8px 8px}.hero{min-height:640px}.hero svg{top:auto;bottom:0;height:390px}}
 </style>
 </head>
 <body>
@@ -193,15 +193,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
     </g>
     <path d="M0 470 Q300 440 600 462 T1200 450 V600 H0z" fill="#4a3320" opacity=".9"/>
     <!-- steam trailing from the stack -->
-    <g fill="#f3e2c8" opacity=".55" class="steam">
+    <g transform="translate(0 60)"><g fill="#f3e2c8" opacity=".55" class="steam">
       <use href="#puff" x="560" y="470" transform="scale(.7)"/>
       <use href="#puff" x="560" y="400" transform="scale(.82)"/>
       <use href="#puff" x="580" y="345" transform="scale(.92)" opacity=".7"/>
-    </g>
+    </g></g>
     <!-- viaduct -->
     <g id="viaduct" fill="#23170c"></g>
     <!-- train -->
-    <g transform="translate(150 404)">
+    <g transform="translate(150 464)">
       <g fill="#1c120a">
         <rect x="-150" y="-36" width="150" height="46" rx="4"/>
         <rect x="-320" y="-36" width="160" height="46" rx="4"/>
@@ -347,9 +347,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 {
   // viaduct arches across the full width
   const v = document.getElementById('viaduct');
-  let a = '<rect x="0" y="424" width="1200" height="12"/>';
+  let a = '<rect x="0" y="484" width="1200" height="12"/>';
   for (let x = -20; x < 1220; x += 80) {
-    a += `<path d="M${x} 436h80v164h-12v-90a28 28 0 0 0-56 0v90h-12z"/>`;
+    a += `<path d="M${x} 496h80v104h-12v-56a28 28 0 0 0-56 0v56h-12z"/>`;
   }
   v.innerHTML = a;
 
