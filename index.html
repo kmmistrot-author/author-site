@@ -50,9 +50,9 @@ nav ul a:hover{opacity:1;background:#ffffff14}
 /* hero */
 .hero{position:relative;background:var(--blood);color:var(--bone);min-height:clamp(480px,74vh,700px);overflow:hidden}
 .hero svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.hero .copy{position:relative;z-index:2;padding:clamp(36px,6vw,80px) max(5vw,16px) 0;max-width:640px}
-.hero h1{font-size:clamp(52px,8.5vw,104px)}
-.hero p{font-size:clamp(18px,2vw,21px);margin:18px 0 26px;color:#f1dfc7}
+.hero .copy{position:relative;z-index:2;padding:clamp(36px,6vw,80px) max(5vw,16px) 0}
+.hero h1{font-size:clamp(40px,6.4vw,88px);white-space:nowrap}
+.hero p{font-size:clamp(18px,2vw,21px);margin:18px 0 26px;color:#f1dfc7;max-width:560px}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px/1 "Source Serif 4",serif;text-decoration:none;border:2px solid var(--brass);cursor:pointer}
 .btn.solid{background:var(--brass);color:#2a1408}
@@ -112,7 +112,7 @@ footer{background:var(--blood2);color:#d9c6ad;font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 
 @media(max-width:860px){.novel .wrap,.news .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.about .wrap{grid-template-columns:minmax(0,1fr)}.portrait{max-width:220px}nav .mark{flex-basis:100%}nav ul a{padding:8px 8px}.hero{min-height:560px}}
+@media(max-width:600px){.hero h1{white-space:normal}.about .wrap{grid-template-columns:minmax(0,1fr)}.portrait{max-width:220px}nav .mark{flex-basis:100%}nav ul a{padding:8px 8px}.hero{min-height:560px}}
 </style>
 </head>
 <body>
@@ -156,11 +156,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
     <!-- far skyline: Capitol dome -->
     <g fill="#6f4d2c" opacity=".85" transform="translate(150 0)">
       <path d="M560 490V430h60v-18h30v-30c0-40 28-62 58-70v-22h8v22c30 8 58 30 58 70v30h30v18h60v60z"/>
-      <rect x="711" y="262" width="10" height="24"/>
-      <circle cx="716" cy="258" r="6"/>
+      <rect x="706" y="268" width="12" height="26"/>
+      <rect x="703" y="264" width="18" height="5" rx="1"/>
+      <circle cx="712" cy="257" r="7"/>
     </g>
     <!-- clocktower: square brick shaft, open round-arched belfry, small dome and weathervane -->
-    <g transform="translate(660 0)">
+    <g transform="translate(660 90)">
       <g fill="#3e2a17">
         <rect x="-30" y="290" width="60" height="200"/>
         <rect x="-38" y="282" width="76" height="10"/>
@@ -228,7 +229,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
     </g>
   </svg>
   <div class="copy">
-    <h1>Kricket Marie Mistrot</h1>
+    <h1>Kricket&nbsp;Marie Mistrot</h1>
     <p>Steampunk alternate history, where the Civil War ended early and the world runs on steam.</p>
     <div class="btns">
       <a class="btn solid" href="#novel">Meet the novel</a>
