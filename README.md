@@ -13,9 +13,7 @@ Then fix these links, which currently point to `#`:
 
 Also check:
 - **About section**: the bio is a draft. Edit it, then delete the small "Draft bio" line under it.
-- **Author photo**: replace the drawn figure in `<div class="portrait">` with
-  `<img src="photo.jpg" alt="Kricket Marie Mistrot" style="width:100%;height:100%;object-fit:cover">`
-  and put `photo.jpg` in the same folder.
+- **Author photo**: `author-photo.jpg` (800×1000). To change it, replace that file with a new one of the same name.
 - **"Coming soon" podcast card**: remove it if you're not ready to announce Never Write Alone.
 - **"Seeking representation"** badge: change once you sign with an agent.
 

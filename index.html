@@ -8,6 +8,7 @@
 <meta property="og:title" content="Kricket Marie Mistrot, Author">
 <meta property="og:description" content="Steampunk alternate history. Debut novel: 7 Days for Lincoln.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://kmmistrot-author.com/author-photo.jpg">
 <meta property="og:url" content="https://kmmistrot-author.com/">
 <link rel="canonical" href="https://kmmistrot-author.com/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -80,8 +81,8 @@ nav ul a:hover{opacity:1;background:#ffffff14}
 /* about */
 .about{border-top:1px solid var(--rule)}
 .about .wrap{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
-.portrait{aspect-ratio:4/5;border-radius:50% 50% 6px 6px/36% 36% 6px 6px;background:var(--blood);display:grid;place-items:center;box-shadow:inset 0 0 0 6px var(--paper),inset 0 0 0 8px var(--brass);overflow:hidden}
-.portrait svg{width:70%;height:auto}
+.portrait{aspect-ratio:4/5;border-radius:50% 50% 6px 6px/36% 36% 6px 6px;background:var(--blood);overflow:hidden;outline:2px solid var(--brass);outline-offset:6px;margin:8px}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
 .small{font-size:14px;color:var(--soft)}
 
 /* writing */
@@ -266,15 +267,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 
 <section class="band about" id="about">
   <div class="wrap">
-    <div class="portrait" role="img" aria-label="Portrait placeholder">
-      <svg viewBox="0 0 100 120" aria-hidden="true"><circle cx="50" cy="40" r="22" fill="#c99a3b"/><path d="M10 120c0-30 18-48 40-48s40 18 40 48z" fill="#c99a3b"/><path d="M26 30h48l-6-14H32z" fill="#2b1d11"/><rect x="22" y="28" width="56" height="5" rx="2" fill="#2b1d11"/></svg>
+    <div class="portrait">
+      <img src="author-photo.jpg" alt="Kricket Marie Mistrot" width="800" height="1000" loading="lazy">
     </div>
     <div>
       <h2>About</h2>
       <p style="margin-top:18px">Kricket Marie Mistrot writes steampunk and alternate-history fiction between the lab bench and the lecture hall. With a master's in microbiology and immunology, Kricket researches fetal physiology and teaches biology and microbiology at a community college.</p>
       <p>After hours, that scientific streak goes into rebuilding the nineteenth century with more steam, more automatons and far worse decisions. <em>7 Days for Lincoln</em> is Kricket's debut novel.</p>
       <p>Kricket is also part of the team behind The Writer's Room Guild, hosting its Author Spotlights and writing editorials for working writers.</p>
-      <p class="small">Draft bio, edit freely. Swap the drawn figure for your author photo.</p>
+      <p class="small">Draft bio, edit freely.</p>
     </div>
   </div>
 </section>
