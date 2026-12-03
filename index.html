@@ -150,6 +150,25 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
       <circle r="104" fill="#f0c06a"/>
       <circle r="104" fill="none" stroke="#fbe0a0" stroke-width="2" opacity=".6"/>
     </g>
+    <!-- distant city: rowhouse roofs, Smithsonian Castle, steeples, factory chimneys -->
+    <g fill="#98733f" opacity=".85">
+      <g id="roofs"></g>
+      <g transform="translate(452 0)">
+        <rect x="0" y="414" width="62" height="56"/>
+        <rect x="6" y="396" width="12" height="20"/><path d="M5 396l7-12 7 12z"/>
+        <rect x="40" y="388" width="14" height="28"/><path d="M39 388l8-14 8 14z"/>
+        <rect x="24" y="404" width="9" height="12"/><path d="M23 404l5-8 5 8z"/>
+        <path d="M0 414h62v-3H0z"/>
+      </g>
+      <rect x="402" y="420" width="7" height="50"/><path d="M400 420l5.5-26 5.5 26z"/>
+      <rect x="1040" y="414" width="8" height="56"/><path d="M1038 414l6-30 6 30z"/>
+      <rect x="350" y="418" width="9" height="52"/>
+      <rect x="1098" y="408" width="10" height="62"/>
+    </g>
+    <g fill="none" stroke="#e9d3ae" stroke-linecap="round" opacity=".25">
+      <path d="M354 416c-6-10 6-16 0-26s4-14 10-20" stroke-width="4"/>
+      <path d="M1103 406c-6-10 6-16 0-26s4-14 10-22" stroke-width="4"/>
+    </g>
     <!-- far skyline: Capitol dome -->
     <g transform="translate(150 0)">
       <g fill="#56391f">
@@ -374,6 +393,19 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
     a += `<path d="M${x} 496h80v104h-12v-56a28 28 0 0 0-56 0v56h-12z"/>`;
   }
   v.innerHTML = a;
+
+  // distant rowhouse rooftops: kept low on the left, under the name
+  let seed = 7, roofs = '';
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  for (let x = -10; x < 1210;) {
+    const w = 16 + rnd() * 22, low = x < 420 ? 0.45 : x > 760 ? 0.7 : 1;
+    const h = (14 + rnd() * 22) * low, top = 470 - 20 - h;
+    roofs += rnd() < 0.35
+      ? `<path d="M${x} 470V${top}l${w / 2} -${6 + rnd() * 6}l${w / 2} ${6 + rnd() * 6}V470z"/>`
+      : `<rect x="${x}" y="${top}" width="${w + 1}" height="${470 - top}"/>`;
+    x += w;
+  }
+  document.getElementById('roofs').innerHTML = roofs;
 
   // gear sun rays, alternating long and short
   let r = '';
