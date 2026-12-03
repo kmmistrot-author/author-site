@@ -89,6 +89,8 @@ nav ul a:hover{opacity:1;background:#ffffff14}
 /* writing */
 .writing{background:light-dark(#eadfca,#211810)}
 .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,36px);margin-top:28px}
+.cols.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cols+.cols{margin-top:clamp(28px,4vw,44px)}
 .item{border-top:2px solid var(--ink);padding-top:16px;display:flex;flex-direction:column}
 .item .kind{font-size:15px;color:var(--brass-ink);margin-bottom:6px}
 .item p{font-size:16px;color:var(--soft);margin:10px 0 14px}
@@ -108,7 +110,7 @@ nav ul a:hover{opacity:1;background:#ffffff14}
 footer{background:var(--blood2);color:#d9c6ad;font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 
-@media(max-width:860px){.novel .wrap,.news .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.novel .wrap,.news .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}.cols,.cols.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.hero h1{white-space:normal}.about .wrap{grid-template-columns:minmax(0,1fr)}.portrait{max-width:220px}nav .mark{flex-basis:100%}nav ul a{padding:8px 8px}.hero{min-height:600px}.hero svg{top:auto;bottom:0;height:390px}}
 </style>
 </head>
@@ -327,12 +329,26 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 <section class="band writing" id="writing">
   <div class="wrap">
     <h2>Writing and the Guild</h2>
+    <div class="cols two">
+      <article class="item">
+        <span class="kind">Craft article</span>
+        <h3>How to Make Your Readers Care About Your Protagonist</h3>
+        <p>Why readers attach to people rather than premises, and how clear motives, rising pressure, hard choices and real failure earn their loyalty.</p>
+        <a class="more" href="https://thewritersroom.net/how-to-make-your-readers-care-about-your-protagonist/" target="_blank" rel="noopener">Read the article</a>
+      </article>
+      <article class="item">
+        <span class="kind">Craft article</span>
+        <h3>How to Build Believable Chemistry Between Characters</h3>
+        <p>Chemistry is more than banter: it grows from push and pull, what goes unsaid, real differences, and change that leaves both characters altered.</p>
+        <a class="more" href="https://thewritersroom.net/how-to-build-believable-chemistry-between-characters/" target="_blank" rel="noopener">Read the article</a>
+      </article>
+    </div>
     <div class="cols">
       <article class="item">
-        <span class="kind">Editorial series</span>
+        <span class="kind">Editorial series, coming soon</span>
         <h3>How to Build an Author Platform without Being Annoying</h3>
         <p>Part one makes the case for a platform that serves readers first. Part two puts that advice to the test on this very site, with real numbers.</p>
-        <a class="more" href="#">Read the series</a>
+        <a class="more" href="#newsletter">Hear when it's published</a>
       </article>
       <article class="item">
         <span class="kind">The Writer's Room Guild</span>
