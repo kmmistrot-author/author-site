@@ -108,6 +108,7 @@ nav ul a:hover{opacity:1;background:#ffffff14}
 footer{background:var(--blood2);color:#d9c6ad;font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 
+@media(max-width:1020px){.walker{display:none}}
 @media(max-width:860px){.novel .wrap,.news .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.hero h1{white-space:normal}.about .wrap{grid-template-columns:minmax(0,1fr)}.portrait{max-width:220px}nav .mark{flex-basis:100%}nav ul a{padding:8px 8px}.hero{min-height:600px}.hero svg{top:auto;bottom:0;height:390px}}
 </style>
@@ -163,11 +164,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
       <rect x="402" y="420" width="7" height="50"/><path d="M400 420l5.5-26 5.5 26z"/>
       <rect x="1040" y="414" width="8" height="56"/><path d="M1038 414l6-30 6 30z"/>
       <rect x="350" y="418" width="9" height="52"/>
-      <rect x="1098" y="408" width="10" height="62"/>
+      <rect x="1158" y="408" width="10" height="62"/>
     </g>
     <g fill="none" stroke="#e9d3ae" stroke-linecap="round" opacity=".25">
       <path d="M354 416c-6-10 6-16 0-26s4-14 10-20" stroke-width="4"/>
-      <path d="M1103 406c-6-10 6-16 0-26s4-14 10-22" stroke-width="4"/>
+      <path d="M1163 406c-6-10 6-16 0-26s4-14 10-22" stroke-width="4"/>
     </g>
     <!-- far skyline: Capitol dome -->
     <g transform="translate(150 0)">
@@ -233,6 +234,27 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
         <path d="M0 248l10 6" stroke-width="2.5"/>
       </g>
       <circle cy="248" r="2.5" fill="#2b1d11"/>
+    </g>
+    <!-- Goliath Walker striding along the horizon -->
+    <g class="walker" transform="translate(1056 458)">
+      <g stroke="#6a4a29" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <path d="M10 -80L24 -44L34 -2"/>
+        <path d="M-12 -80L-30 -48L-22 -2"/>
+      </g>
+      <g fill="#6a4a29">
+        <rect x="-40" y="-2" width="26" height="6" rx="2"/>
+        <rect x="24" y="-2" width="26" height="6" rx="2"/>
+        <circle cx="-30" cy="-48" r="6"/><circle cx="24" cy="-44" r="6"/>
+        <rect x="-34" y="-112" width="68" height="36" rx="16"/>
+        <rect x="-26" y="-130" width="40" height="22" rx="8"/>
+        <rect x="18" y="-146" width="9" height="36"/>
+        <path d="M16 -150h13l-2 6h-9z"/>
+        <path d="M34 -100l18 -6v8l-18 4z"/>
+      </g>
+      <rect x="-30" y="-96" width="60" height="3" fill="#a5743a"/>
+      <circle cx="-6" cy="-119" r="5" fill="#f0c06a" opacity=".85"/>
+      <circle cx="-22" cy="-92" r="3" fill="#f0c06a" opacity=".6"/><circle cx="20" cy="-92" r="3" fill="#f0c06a" opacity=".6"/>
+      <g fill="#f3e2c8" opacity=".3"><circle cx="24" cy="-160" r="9"/><circle cx="34" cy="-172" r="12"/></g>
     </g>
     <path d="M0 470 Q300 440 600 462 T1200 450 V600 H0z" fill="#4a3320"/>
     <!-- steam trailing from the stack -->
