@@ -61,7 +61,7 @@ nav ul a:hover{opacity:1;background:#ffffff14}
 .hero .cta{position:absolute;z-index:2;left:0;right:0;bottom:clamp(18px,3.4vw,44px);padding:0 max(5vw,16px)}
 .btn.line:hover{background:#3d2a18}
 .steam{animation:drift 7s ease-in-out infinite alternate}
-@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-36px)}}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-14px)}}
 @media(prefers-reduced-motion:reduce){.steam{animation:none}html{scroll-behavior:auto}}
 
 /* novel */
@@ -146,16 +146,34 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
     <!-- gear sun -->
     <circle cx="860" cy="360" r="230" fill="url(#glow)"/>
     <g transform="translate(860 360)">
-      <circle r="118" fill="none" stroke="#e9b45c" stroke-width="26" stroke-dasharray="18 13" opacity=".9"/>
+      <g id="rays" fill="#e9b45c" opacity=".92"></g>
       <circle r="104" fill="#f0c06a"/>
       <circle r="104" fill="none" stroke="#fbe0a0" stroke-width="2" opacity=".6"/>
     </g>
     <!-- far skyline: Capitol dome -->
-    <g fill="#56391f" transform="translate(150 0)">
-      <path d="M560 490V430h60v-18h30v-30c0-40 28-62 58-70v-22h8v22c30 8 58 30 58 70v30h30v18h60v60z"/>
-      <rect x="706" y="268" width="12" height="26"/>
-      <rect x="703" y="264" width="18" height="5" rx="1"/>
-      <circle cx="712" cy="257" r="7"/>
+    <g transform="translate(150 0)">
+      <g fill="#56391f">
+        <rect x="568" y="436" width="288" height="54"/>
+        <rect x="562" y="430" width="300" height="8"/>
+        <rect x="652" y="420" width="120" height="70"/>
+        <path d="M646 422h132l-66-20z"/>
+        <rect x="664" y="390" width="96" height="14"/>
+        <rect x="658" y="386" width="108" height="6"/>
+        <rect x="672" y="350" width="80" height="38"/>
+        <rect x="667" y="346" width="90" height="6"/>
+        <rect x="680" y="334" width="64" height="14"/>
+        <path d="M683 336C683 296 696 270 712 264C728 270 741 296 741 336z"/>
+        <rect x="705" y="248" width="14" height="18"/>
+        <path d="M702 250Q712 236 722 250z"/>
+        <rect x="710.5" y="226" width="3" height="14"/>
+        <circle cx="712" cy="224" r="3.2"/>
+      </g>
+      <g fill="#f0c06a" opacity=".75">
+        <rect x="677" y="355" width="3.5" height="28"/><rect x="686" y="355" width="3.5" height="28"/><rect x="695" y="355" width="3.5" height="28"/><rect x="704" y="355" width="3.5" height="28"/><rect x="716.5" y="355" width="3.5" height="28"/><rect x="725.5" y="355" width="3.5" height="28"/><rect x="734.5" y="355" width="3.5" height="28"/><rect x="743.5" y="355" width="3.5" height="28"/>
+        <rect x="708" y="252" width="2.5" height="10"/><rect x="713.5" y="252" width="2.5" height="10"/>
+      </g>
+      <path d="M697 334C698 304 704 282 712 266M727 334C726 304 720 282 712 266M712 266V334" stroke="#6b4a2b" stroke-width="1.5" fill="none"/>
+      <path d="M568 452h84M772 452h84M568 470h84M772 470h84" stroke="#46301a" stroke-width="2"/>
     </g>
     <!-- clocktower: square brick shaft, open round-arched belfry, small dome and weathervane -->
     <g transform="translate(660 90)">
@@ -190,11 +208,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
     </g>
     <path d="M0 470 Q300 440 600 462 T1200 450 V600 H0z" fill="#4a3320"/>
     <!-- steam trailing from the stack -->
-    <g transform="translate(0 60)"><g fill="#f3e2c8" opacity=".55" class="steam">
-      <use href="#puff" x="560" y="470" transform="scale(.7)"/>
-      <use href="#puff" x="560" y="400" transform="scale(.82)"/>
-      <use href="#puff" x="580" y="345" transform="scale(.92)" opacity=".7"/>
-    </g></g>
+    <g fill="#f3e2c8" class="steam">
+      <use href="#puff" transform="translate(296 396) scale(.42)" opacity=".75"/>
+      <use href="#puff" transform="translate(236 384) scale(.62)" opacity=".62"/>
+      <use href="#puff" transform="translate(150 376) scale(.78)" opacity=".5"/>
+      <use href="#puff" transform="translate(50 370) scale(.92)" opacity=".38"/>
+      <use href="#puff" transform="translate(-50 368) scale(1)" opacity=".26"/>
+    </g>
     <!-- viaduct -->
     <g id="viaduct" fill="#23170c"></g>
     <!-- train -->
@@ -345,6 +365,16 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
     a += `<path d="M${x} 496h80v104h-12v-56a28 28 0 0 0-56 0v56h-12z"/>`;
   }
   v.innerHTML = a;
+
+  // gear sun rays, alternating long and short
+  let r = '';
+  for (let i = 0; i < 28; i++) {
+    const t = i / 28 * Math.PI * 2, w = Math.PI / 28 * 0.62;
+    const r0 = 106, r1 = i % 2 ? 132 : 158, w1 = i % 2 ? w * 0.9 : w * 0.7;
+    const pt = (rad, ang) => (rad * Math.cos(ang)).toFixed(1) + ' ' + (rad * Math.sin(ang)).toFixed(1);
+    r += `<path d="M${pt(r0, t - w)}L${pt(r1, t - w1)}L${pt(r1, t + w1)}L${pt(r0, t + w)}z"/>`;
+  }
+  document.getElementById('rays').innerHTML = r;
 
   document.getElementById('yr').textContent = new Date().getFullYear();
 
