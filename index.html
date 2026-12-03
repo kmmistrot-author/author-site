@@ -97,11 +97,7 @@ nav ul a:hover{opacity:1;background:#ffffff14}
 .news{background:var(--blood);color:var(--bone)}
 .news .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
 .news p{color:#efe2cc}
-form{display:flex;flex-wrap:wrap;gap:12px}
-label.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-input[type=email]{flex:1 1 240px;min-height:50px;padding:0 18px;font:16px "Source Serif 4",serif;border-radius:999px;border:2px solid #a5743a;background:#22160c;color:var(--bone)}
-input::placeholder{color:#c8ad8f}
-#msg{flex-basis:100%;font-size:15px;margin:0;min-height:1.4em;color:#f1dfc7}
+.eo{min-width:0;min-height:120px}
 
 /* contact + footer */
 .contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px)}
@@ -309,15 +305,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   <div class="wrap">
     <div>
       <h2>Dispatches from the capital</h2>
-      <p style="margin-top:16px">An occasional letter: querying news, behind-the-scenes worldbuilding, and first word when 7 Days for Lincoln finds a home. No spam, unsubscribe anytime.</p>
+      <p style="margin-top:16px">An occasional letter: querying news, behind-the-scenes worldbuilding, and first word when 7 Days for Lincoln finds a home. No spam, and you can unsubscribe anytime.</p>
     </div>
-    <!-- Paste your newsletter provider's form URL into data-action (see README). -->
-    <form id="signup" method="post" target="_blank" data-action="">
-      <label class="vh" for="email">Email address</label>
-      <input type="email" id="email" name="email" placeholder="you@example.com" required autocomplete="email">
-      <button class="btn solid" type="submit">Subscribe</button>
-      <p id="msg" role="status"></p>
-    </form>
+    <div class="eo">
+      <script async src="https://eomail5.com/form/3e642ed6-ef4d-11f1-93a7-0544667bfecc.js" data-form="3e642ed6-ef4d-11f1-93a7-0544667bfecc"></script>
+    </div>
   </div>
 </section>
 
@@ -355,19 +347,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 
   document.getElementById('yr').textContent = new Date().getFullYear();
 
-  // newsletter: posts to your provider once data-action is set
-  const f = document.getElementById('signup');
-  const msg = document.getElementById('msg');
-  f.addEventListener('submit', e => {
-    const url = f.dataset.action.trim();
-    if (!url) {
-      e.preventDefault();
-      msg.textContent = 'Signups open soon. Email hello@kmmistrot-author.com to be added to the list.';
-      return;
-    }
-    f.action = url;
-    msg.textContent = 'Opening the confirmation page in a new tab.';
-  });
 }
 </script>
 </body>

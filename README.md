@@ -19,15 +19,7 @@ Also check:
 
 ## 2. Newsletter signup
 
-The form works with any provider that accepts a plain HTML form post (Buttondown, MailerLite, Kit/ConvertKit, Mailchimp). Copy the form "action" URL from your provider's embed code and paste it here:
-
-```html
-<form id="signup" method="post" target="_blank" data-action="PASTE-URL-HERE">
-```
-
-Make sure the email field name matches what your provider expects (`email` works for Buttondown; Mailchimp uses `EMAIL`, so change `name="email"` to `name="EMAIL"`).
-
-Until you add a URL, the form tells visitors to email you instead.
+The Newsletter section uses your EmailOctopus inline form (the `<script ... eomail5.com ...>` line inside `<div class="eo">`). Change the form's fields, colours and messages in EmailOctopus's form builder; the site picks up those changes automatically. Don't paste the same form code anywhere else on the page, or it stops working.
 
 ## 3. Put it online (GitHub + Vercel)
 
