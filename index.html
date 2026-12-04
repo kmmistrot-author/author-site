@@ -148,9 +148,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
     <!-- gear sun -->
     <circle cx="860" cy="360" r="230" fill="url(#glow)"/>
     <g transform="translate(860 360)">
-      <g id="rays" fill="#e9b45c" opacity=".92"></g>
-      <circle r="104" fill="#f0c06a"/>
-      <circle r="104" fill="none" stroke="#fbe0a0" stroke-width="2" opacity=".6"/>
+      <g id="rays" fill="#e9b45c" opacity=".9"></g>
+      <path id="gear" fill="#f0c06a"/>
+      <circle r="92" fill="none" stroke="#d29a45" stroke-width="3"/>
+      <g id="holes" fill="#dba04b"></g>
+      <circle r="24" fill="#e2aa55"/>
+      <circle r="24" fill="none" stroke="#c88f3e" stroke-width="2"/>
+      <circle r="8" fill="#b9813a"/>
     </g>
     <!-- distant city: rowhouse roofs, Smithsonian Castle, steeples, factory chimneys -->
     <g fill="#98733f" opacity=".85">
@@ -422,15 +426,30 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   }
   document.getElementById('roofs').innerHTML = roofs;
 
-  // gear sun rays, alternating long and short
+  // gear sun: a toothed gear wheel, with rays (alternating long and short) between the teeth
+  const pt = (rad, ang) => (rad * Math.cos(ang)).toFixed(1) + ' ' + (rad * Math.sin(ang)).toFixed(1);
+  const N = 18, step = Math.PI * 2 / N;
+  let g = '';
+  for (let i = 0; i < N; i++) {
+    const t = i * step - Math.PI / 2;
+    // root, then a trapezoid tooth: flanks taper slightly toward the tip
+    g += (i ? 'L' : 'M') + pt(106, t - step * 0.5) + 'L' + pt(106, t - step * 0.24)
+       + 'L' + pt(126, t - step * 0.17) + 'L' + pt(126, t + step * 0.17) + 'L' + pt(106, t + step * 0.24);
+  }
+  document.getElementById('gear').setAttribute('d', g + 'z');
   let r = '';
-  for (let i = 0; i < 28; i++) {
-    const t = i / 28 * Math.PI * 2, w = Math.PI / 28 * 0.62;
-    const r0 = 106, r1 = i % 2 ? 132 : 158, w1 = i % 2 ? w * 0.9 : w * 0.7;
-    const pt = (rad, ang) => (rad * Math.cos(ang)).toFixed(1) + ' ' + (rad * Math.sin(ang)).toFixed(1);
-    r += `<path d="M${pt(r0, t - w)}L${pt(r1, t - w1)}L${pt(r1, t + w1)}L${pt(r0, t + w)}z"/>`;
+  for (let i = 0; i < N; i++) {
+    const t = i * step - Math.PI / 2 + step / 2, w0 = step * 0.16, w1 = step * (i % 2 ? 0.13 : 0.1);
+    const r1 = i % 2 ? 150 : 176;
+    r += `<path d="M${pt(112, t - w0)}L${pt(r1, t - w1)}L${pt(r1, t + w1)}L${pt(112, t + w0)}z"/>`;
   }
   document.getElementById('rays').innerHTML = r;
+  let h = '';
+  for (let i = 0; i < 6; i++) {
+    const t = i * Math.PI / 3 - Math.PI / 2;
+    h += `<circle cx="${(58 * Math.cos(t)).toFixed(1)}" cy="${(58 * Math.sin(t)).toFixed(1)}" r="17"/>`;
+  }
+  document.getElementById('holes').innerHTML = h;
 
   document.getElementById('yr').textContent = new Date().getFullYear();
 
