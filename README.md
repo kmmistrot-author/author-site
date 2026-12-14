@@ -29,3 +29,13 @@ The Newsletter section uses your EmailOctopus inline form (the `<script ... eoma
 4. In the Vercel project: **Settings → Domains → Add** `kmmistrot-author.com` (and `www.kmmistrot-author.com`; Vercel will offer to redirect one to the other). Vercel shows the DNS records to add at your domain registrar (usually an A record for the root domain and a CNAME for `www`). It can take a few minutes to a few hours to go live.
 
 From then on, every change you commit to GitHub redeploys the site automatically.
+
+## 4. The blog
+
+- `blog.html` is the list of posts. Instructions are written inside the file, just above the posts.
+- `posts/post-template.html` is the starting point for a post written on this site. Instructions are inside it.
+- `site.css` holds the look of every page (colours, fonts, spacing). Change it once and every page updates.
+
+**Add a link to an article published elsewhere:** open `blog.html` → pencil icon → copy one block from `<!-- POST START -->` to `<!-- POST END -->` → paste it above the first post → change the date line, title, summary and link → Commit changes.
+
+**Write a post on this site:** copy everything in `posts/post-template.html` → in the `posts` folder click **Add file → Create new file** → name it like `my-post-title.html` → paste, fill in the CAPITALS, write your paragraphs → Commit. Then add an entry for it on `blog.html` with the link `/posts/my-post-title.html`.
