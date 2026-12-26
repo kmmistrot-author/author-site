@@ -39,3 +39,4 @@ From then on, every change you commit to GitHub redeploys the site automatically
 **Add a link to an article published elsewhere:** open `blog.html` → pencil icon → copy one block from `<!-- POST START -->` to `<!-- POST END -->` → paste it above the first post → change the date line, title, summary and link → Commit changes.
 
 **Write a post on this site:** copy everything in `posts/post-template.html` → in the `posts` folder click **Add file → Create new file** → name it like `my-post-title.html` → paste, fill in the CAPITALS, write your paragraphs → Commit. Then add an entry for it on `blog.html` with the link `/posts/my-post-title.html`.
+
